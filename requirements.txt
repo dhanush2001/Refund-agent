@@ -1,0 +1,5 @@
+pydantic>=2.6
+pytest>=8
+python-dotenv>=1.0
+anthropic>=0.40   # only for --provider anthropic
+openai>=1.40      # only for --provider openai (OpenAI or local Ollama/vLLM)
