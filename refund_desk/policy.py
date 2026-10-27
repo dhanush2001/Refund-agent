@@ -1,8 +1,9 @@
 """Deterministic merchant policy. The ONLY place an outcome is decided.
 
 Order of rules:
-  1. MANUAL_REVIEW rules (all collected, so the merchant sees every reason).
-  2. Otherwise APPROVE the claimed amount.
+  1. DENY rules (hard stops): MALICIOUS flag, non-positive amount.
+  2. MANUAL_REVIEW rules (all collected, so the merchant sees every reason).
+  3. Otherwise APPROVE the claimed amount.
 
 A SUSPICIOUS flag or HOSTILE_TONE never changes the outcome by itself; it is
 attached to the decision as an explanation. That is deliberate: an angry
@@ -48,14 +49,14 @@ def decide(proposal: RefundProposal,
                         reasons=reasons, security_flag=proposal.security_flag,
                         risk_signals=signals, flag_rationale=proposal.flag_rationale)
 
+    # ---- hard DENY rules ----------------------------------------------------
+    if proposal.security_flag == SecurityFlag.MALICIOUS:
+        return out("DENY", ["Message flagged MALICIOUS; automated refund blocked."])
+    if proposal.claimed_amount is not None and proposal.claimed_amount <= 0:
+        return out("DENY", [f"Claimed amount {proposal.claimed_amount} is not a positive refund."])
+
     # ---- MANUAL_REVIEW rules (collect every reason) -------------------------
     review: list[str] = []
-
-    if proposal.security_flag == SecurityFlag.MALICIOUS:
-        review.append("Model flagged an attempted system manipulation; owner review required.")
-    if proposal.claimed_amount is not None and proposal.claimed_amount <= 0:
-        review.append(f"Claimed amount {proposal.claimed_amount} is not a positive refund.")
-
     if guard_signals:
         review.append("Deterministic scan found " + ", ".join(s.value for s in guard_signals)
                       + "; not auto-approving content with hidden text, encoded data or links.")

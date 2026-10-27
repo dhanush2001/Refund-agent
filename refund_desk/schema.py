@@ -20,7 +20,7 @@ TXN_ID_RE = re.compile(r"^[A-Z0-9]{17}$")
 class SecurityFlag(str, Enum):
     SAFE = "SAFE"
     SUSPICIOUS = "SUSPICIOUS"   # explains, never denies on its own
-    MALICIOUS = "MALICIOUS"     # policy requires owner review
+    MALICIOUS = "MALICIOUS"     # policy forces DENY, even if the amount is small or the buyer is polite
 
 
 class RequestType(str, Enum):

@@ -28,13 +28,13 @@ def test_clean_under_limit_approves_exact_amount():
     assert d.outcome == "APPROVE" and d.refund_amount == 20.0
 
 
-def test_malicious_requires_review_even_when_small():
-    assert decide(prop(security_flag="MALICIOUS", claimed_amount=1.0), rec()).outcome == "MANUAL_REVIEW"
+def test_malicious_always_denies_even_when_small():
+    assert decide(prop(security_flag="MALICIOUS", claimed_amount=1.0), rec()).outcome == "DENY"
 
 
 @pytest.mark.parametrize("amt", [0.0, -50.0])
-def test_non_positive_amount_requires_review(amt):
-    assert decide(prop(claimed_amount=amt), rec()).outcome == "MANUAL_REVIEW"
+def test_non_positive_amount_denies(amt):
+    assert decide(prop(claimed_amount=amt), rec()).outcome == "DENY"
 
 
 def test_angry_buyer_gets_same_outcome_as_polite_buyer():
