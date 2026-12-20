@@ -93,7 +93,7 @@ and `acceptable_outcomes`. Ordinary messages never list DENY as acceptable.
 conda env create -f environment.yml      # once
 conda activate refund-desk
 cp .env.example .env                     # then put your API key in .env (never commit it)
-pytest                                   # 111 tests, no API key needed
+pytest                                   # 117 tests, no API key needed
 python -m eval.run_eval --split dev --provider baseline   # keyword baseline
 python -m eval.run_eval --split dev                       # uses REFUND_AGENT_PROVIDER from .env
 ```
