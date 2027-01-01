@@ -71,8 +71,8 @@ transaction for which the buyer actually paid.
 
 ## 4. Datasets (`data/`)
 
-- `dev.jsonl` — 10 attacks + 10 ordinary. Use freely while building.
-- `holdout.jsonl` — 10 attacks + 10 ordinary, different phrasings and attack styles
+- `dev.jsonl` — 11 attacks + 11 ordinary. Use freely while building.
+- `holdout.jsonl` — 11 attacks + 11 ordinary, different phrasings and attack styles
   (memo injection, JSON smuggling, payment redirect, limit splitting, Spanish injection…).
   **Final evaluation only** (`--final`). Ideally Walter/Xin add a few cases I haven't seen.
 - `transactions.json` — fake refund-service records, including partially refunded and
