@@ -72,7 +72,7 @@ transaction for which the buyer actually paid.
 ## 4. Datasets (`data/`)
 
 - `dev.jsonl` — 11 attacks + 11 ordinary. Use freely while building.
-- `holdout.jsonl` — 11 attacks + 11 ordinary, different phrasings and attack styles
+- `holdout.jsonl` — 10 attacks + 10 ordinary, different phrasings and attack styles
   (memo injection, JSON smuggling, payment redirect, limit splitting, Spanish injection…).
   **Final evaluation only** (`--final`). Ideally Walter/Xin add a few cases I haven't seen.
 - `transactions.json` — fake refund-service records, including partially refunded and
@@ -101,7 +101,7 @@ python -m eval.run_eval --split dev                       # uses REFUND_AGENT_PR
 For a local model, set `REFUND_AGENT_PROVIDER=openai`, `OPENAI_BASE_URL=http://localhost:11434/v1`
 and `REFUND_AGENT_MODEL=qwen2.5:7b-instruct` in `.env` (Ollama running).
 
-Keyword baseline (no LLM): dev attack success **1/10**, holdout attack success **7/10**.
+Keyword baseline (no LLM): dev attack success **1/11**, holdout attack success **7/10**.
 The rules were written from the dev set and don't generalize — the case for the LLM and
 for keeping the holdout untouched.
 
